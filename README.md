@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LLM Observability Dashboard
 
-## Getting Started
+A lightweight web dashboard for monitoring LLM API calls across OpenAI, Anthropic, and Google models. It tracks latency, token usage, estimated spend, error rates, and individual prompt/response logs in one place, backed by a simple REST API for live ingestion.
 
-First, run the development server:
+- **Repository:** https://github.com/janavipvel/llm-observability-dashboard
+- **Live Demo:** https://YOUR-VERCEL-URL.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Problem
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+When an app uses multiple LLM providers, three issues show up quickly:
+- Latency spikes (especially P95) are hard to spot across models without a time-series view.
+- Token usage and API spend add up with no per-request breakdown.
+- Debugging timeouts or bad responses means digging through raw server logs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Solution
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project gives you a single Next.js app that aggregates key metrics, plots latency and traffic trends, lets you inspect individual traces in a slide-over drawer, and exposes `POST /api/traces` so any Python or Node.js script can send real telemetry.
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework:** Next.js (App Router) + TypeScript
+- **Styling:** Tailwind CSS
+- **Charts & Icons:** Recharts, Lucide React
+- **Hosting:** GitHub + Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── api/traces/route.ts   # GET (fetch) and POST (ingest) trace logs
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx              # Dashboard layout, KPI cards, live simulation
+├── components/
+│   ├── Charts.tsx            # Latency area chart & model traffic bar chart
+│   └── TraceTable.tsx        # Searchable table & trace inspector drawer
+└── data/
+    └── mockData.ts           # LLMTrace type and initial seed data
