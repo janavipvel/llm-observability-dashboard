@@ -3,7 +3,7 @@
 A lightweight web dashboard for monitoring LLM API calls across OpenAI, Anthropic, and Google models. It tracks latency, token usage, estimated spend, error rates, and individual prompt/response logs in one place, backed by a simple REST API for live ingestion.
 
 - **Repository:** https://github.com/janavipvel/llm-observability-dashboard
-- **Live Demo:** https://YOUR-VERCEL-URL.vercel.app
+- **Live Demo:** https://llm-observability-dashboard-eight.vercel.app
 
 ## Problem
 
@@ -14,26 +14,34 @@ When an app uses multiple LLM providers, three issues show up quickly:
 
 ## Solution
 
-This project gives you a single Next.js app that aggregates key metrics, plots latency and traffic trends, lets you inspect individual traces in a slide-over drawer, and exposes `POST /api/traces` so any Python or Node.js script can send real telemetry.
+This project gives you a single Next.js app that aggregates key metrics, switches between **Overview**, **Traces**, **Cost & Tokens**, and **API Docs** views, plots latency and traffic trends, lets you search/filter/export traces and inspect individual logs in a slide-over drawer, and exposes `GET` / `POST` / `DELETE` `/api/traces` so any Python or Node.js script can send real telemetry.
 
 ## Stack
 
 - **Framework:** Next.js (App Router) + TypeScript
 - **Styling:** Tailwind CSS
 - **Charts & Icons:** Recharts, Lucide React
-- **Hosting:** GitHub + Vercel
+- **CI/CD & Hosting:** GitHub Actions + Vercel
 
 ## Structure
 
 ```text
-src/
-├── app/
-│   ├── api/traces/route.ts   # GET (fetch) and POST (ingest) trace logs
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx              # Dashboard layout, KPI cards, live simulation
-├── components/
-│   ├── Charts.tsx            # Latency area chart & model traffic bar chart
-│   └── TraceTable.tsx        # Searchable table & trace inspector drawer
-└── data/
-    └── mockData.ts           # LLMTrace type and initial seed data
+├── .github/workflows/
+│   └── ci.yml                # Lint and production build workflow
+├── scripts/
+│   └── log_trace.py          # Python helper to post traces to /api/traces
+└── src/
+    ├── app/
+    │   ├── api/traces/route.ts   # GET (fetch), POST (ingest), DELETE (reset)
+    │   ├── globals.css           # Dark theme styling and font setup
+    │   ├── layout.tsx            # Root layout and metadata
+    │   └── page.tsx              # Dashboard shell, tab switching, KPI cards
+    ├── components/
+    │   ├── Charts.tsx            # Latency area chart & model traffic bar chart
+    │   ├── KpiCard.tsx           # Metric cards with delta badges
+    │   ├── ProviderBadge.tsx     # Provider pill badge (Google, OpenAI, Anthropic)
+    │   ├── Sidebar.tsx           # Navigation sidebar (Overview, Traces, Cost & Tokens, API Docs)
+    │   ├── Topbar.tsx            # Timeframe switch, Reset & Simulate Trace controls
+    │   └── TraceTable.tsx        # Search, status filters, CSV export, inspector drawer & Copy JSON
+    └── data/
+        └── mockData.ts           # LLMTrace type and initial seed data
