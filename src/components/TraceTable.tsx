@@ -133,9 +133,17 @@ export function TraceTable({ traces }: { traces: LLMTrace[] }) {
                 <span className="text-xs font-mono text-emerald-400">{selected.id}</span>
                 <h3 className="text-sm font-semibold text-zinc-100 mt-0.5">Trace Inspector</h3>
               </div>
-              <button onClick={() => setSelected(null)} className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 cursor-pointer">
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => navigator.clipboard.writeText(JSON.stringify(selected, null, 2))}
+                  className="text-[11px] px-2.5 py-1 rounded-md border border-zinc-800 text-zinc-300 hover:bg-zinc-800 cursor-pointer"
+                >
+                  Copy JSON
+                </button>
+                <button onClick={() => setSelected(null)} className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 cursor-pointer">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
