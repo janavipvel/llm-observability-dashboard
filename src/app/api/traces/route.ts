@@ -27,3 +27,8 @@ export async function POST(request: Request) {
   traces = [newTrace, ...traces];
   return NextResponse.json({ trace: newTrace }, { status: 201 });
 }
+
+export async function DELETE() {
+  traces = [...INITIAL_TRACES];
+  return NextResponse.json({ traces });
+}
